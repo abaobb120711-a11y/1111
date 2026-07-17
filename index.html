@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dubstep Maker</title>
+<style>
+:root{--bg:#101012;--surface:#1a1a1d;--card:#222225;--text:#f6f4ef;--muted:#a5a6ae;--line:rgba(255,255,255,.11);--primary:#19dd5f;--primary-fg:#102416;--active:rgba(25,221,95,.15)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--primary);outline-offset:2px}.appbar{height:60px;padding:0 max(18px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#151518}.brand{font-weight:800}.brand b{display:inline-grid;place-items:center;width:26px;height:26px;margin-right:8px;border-radius:7px;background:var(--primary);color:var(--primary-fg)}.workspace{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--card);color:var(--text);font-size:12px;font-weight:700}main{width:min(100% - 32px,900px);margin:auto;padding:42px 0}.kicker{color:var(--primary);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}h1{margin:5px 0;font-size:29px}.subtitle{margin:0 0 22px;color:var(--muted)}.island{position:relative;border:1px solid var(--line);border-radius:17px;padding:15px;background:var(--surface);box-shadow:0 18px 45px rgba(0,0,0,.3)}.mobile-tabs{display:none}.composer{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--card)}.composer:focus-within{border-color:rgba(25,221,95,.7)}textarea{width:100%;min-height:128px;resize:vertical;border:0;padding:15px;background:transparent;color:var(--text);line-height:1.55;outline:none!important}textarea::placeholder{color:#85868e}.counter{display:block;padding:0 14px 9px;text-align:right;color:#7e7f87;font-size:10px}.toolbar{display:flex;gap:8px;align-items:center;padding-top:10px}.toolbar-scroll{display:flex;min-width:0;flex:1;gap:8px;overflow-x:auto;scrollbar-width:none}.toolbar-scroll::-webkit-scrollbar,.preset-list::-webkit-scrollbar{display:none}.pill,.pop-trigger{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;height:36px;border:1px solid var(--line);border-radius:999px;padding:0 11px;background:var(--card);color:#d7d7dd;font-size:12px;font-weight:750;white-space:nowrap}.pill.active{border-color:rgba(25,221,95,.65);background:var(--active);color:#e1ffea}.pill svg,.pop-trigger svg{width:15px;height:15px}.popover{position:relative;flex:0 0 auto}.pop-trigger{width:100%}.popover-panel{position:absolute;z-index:10;top:43px;left:0;display:none;width:300px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#29292c;box-shadow:0 16px 34px rgba(0,0,0,.46)}.popover.open .popover-panel{display:block}.popover-panel h3{margin:0 0 9px;font-size:12px}.option-grid{display:flex;flex-wrap:wrap;gap:6px}.option{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#202023;color:#d6d6dc;font-size:11px;font-weight:700}.option.selected,.option:hover{border-color:rgba(25,221,95,.7);background:var(--active);color:#e1ffea}.range{width:100%;accent-color:var(--primary)}.submit{flex:0 0 auto;height:36px;border:1px solid var(--primary);border-radius:999px;padding:0 14px;background:var(--primary);color:var(--primary-fg);font-size:12px;font-weight:850}.presets{margin-top:16px}.preset-label{display:flex;justify-content:space-between;margin:0 2px 7px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}.preset-list{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.preset{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:7px 10px;background:var(--card);color:#d6d6dc;font-size:11px;font-weight:700}.preset:hover{border-color:rgba(25,221,95,.6)}.advanced{display:none}.advanced.desktop-open{position:absolute;z-index:8;top:191px;left:15px;right:15px;display:grid;grid-template-columns:1fr 1fr;gap:17px;padding:16px;border:1px solid var(--line);border-radius:14px;background:#28282b;box-shadow:0 20px 42px rgba(0,0,0,.5)}.field{min-width:0}.field.wide{grid-column:1/-1}.field-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:12px;font-weight:800}.field-head output{color:var(--primary);font-size:11px}.help{margin-top:5px;color:var(--muted);font-size:10px}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{position:relative;border:1px solid var(--line);border-radius:999px;padding:6px 9px;background:#202023;color:#d4d4da;font-size:11px;font-weight:700;cursor:pointer}.chip input{position:absolute;opacity:0}.chip:has(input:checked){border-color:rgba(25,221,95,.7);background:var(--active);color:#e1ffea}.exclude{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#202023;color:var(--text)}.lyrics{display:none;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.lyrics.visible{display:block}.lyrics textarea{min-height:110px}.status{min-height:18px;margin:10px 2px;color:var(--muted);font-size:12px}@media(max-width:640px){main{width:min(100% - 20px,900px);padding:26px 0}.island{padding:10px}.mobile-tabs{display:flex;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;overflow:hidden}.mobile-tabs button{position:relative;flex:1;border:0;padding:11px;background:#17171a;color:var(--muted);font-size:12px;font-weight:800}.mobile-tabs button.active{background:var(--card);color:var(--text)}.mobile-tabs button.active:after{content:"";position:absolute;right:0;bottom:0;left:0;height:2px;background:var(--primary)}.mobile-tabs .dot{display:inline-block;width:6px;height:6px;margin-left:5px;border-radius:50%;background:var(--primary)}.island[data-view="advanced"] .basic{display:none}.island[data-view="basic"] .advanced{display:none}.advanced.desktop-open,.island[data-view="advanced"] .advanced{position:static;display:grid;grid-template-columns:1fr;gap:16px;margin:0;border:1px solid var(--line);border-radius:0 0 12px 12px;padding:14px;box-shadow:none;background:var(--card)}.desktop-advanced{display:none}.toolbar{padding-top:9px}.toolbar-scroll{gap:6px}.pop-trigger,.pill{padding:0 9px}.popover-panel{position:fixed;top:auto;right:10px;bottom:12px;left:10px;width:auto;max-height:65vh;overflow:auto}.preset-list{padding-bottom:2px}.field.wide{grid-column:auto}}
+.advanced.desktop-open{position:static;display:grid;margin-top:16px;top:auto;left:auto;right:auto}.toolbar-dropdown{position:relative;flex:0 0 auto}.toolbar-dropdown summary{list-style:none}.toolbar-dropdown summary::-webkit-details-marker{display:none}.toolbar-dropdown[open] .popover-panel{display:block}.advanced-dropdown{border:1px solid var(--line);border-radius:10px;background:#232326}.advanced-dropdown summary{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;font-size:12px;font-weight:800;cursor:pointer;list-style:none}.advanced-dropdown summary::-webkit-details-marker{display:none}.advanced-dropdown summary:after{content:'v';color:var(--muted)}.advanced-dropdown[open] summary:after{content:'^'}.advanced-dropdown .chips{padding:0 12px 12px}@media(min-width:641px){.toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto}.toolbar-scroll{width:100%;overflow:visible}.submit{justify-self:end}}
+.instrumental-toggle{border-color:transparent;background:#242427;color:#fff;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.instrumental-toggle:hover{border-color:rgba(255,255,255,.18)}
+.instrumental-toggle .toggle-check{display:grid;width:16px;height:16px;flex:0 0 16px;place-items:center;border-radius:50%;background:#5b5c61;color:#29292c;transition:background-color .2s ease,color .2s ease}
+.instrumental-toggle .toggle-check svg{width:10px;height:10px}
+.instrumental-toggle.active{border-color:#fff;background:#fff;color:#111114}
+.instrumental-toggle.active:hover{border-color:#fff;background:#f1f1f1}
+.instrumental-toggle.active .toggle-check{background:var(--primary);color:#fff}
+@media(prefers-reduced-motion:reduce){.instrumental-toggle,.instrumental-toggle .toggle-check{transition:none}}
+.composer-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px 12px}
+.composer-footer .counter{padding:0;text-align:left}
+.composer-footer .instrumental-toggle{margin-left:auto}
+.toolbar{display:block}
+.toolbar-scroll{flex-wrap:wrap;overflow:visible}
+.preset{transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.preset.selected{border-color:rgba(25,221,95,.7);background:var(--active);color:#e1ffea}
+.preset-shell{display:flex;flex:0 0 auto;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--card);transition:background-color .2s ease,border-color .2s ease}
+.preset-shell:hover{border-color:rgba(255,255,255,.2)}
+.preset-shell:has(.preset.selected){border-color:rgba(25,221,95,.7);background:var(--active)}
+.preset-shell.playing{border-color:rgba(25,221,95,.7)}
+.preset-shell .preset{height:32px;border:0;border-radius:999px;padding:0 5px 0 10px;background:transparent}
+.preset-shell .preset.selected{border:0;background:transparent}
+.preview-toggle{display:grid;width:25px;height:25px;flex:0 0 25px;margin-right:3px;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:var(--muted);transition:background-color .2s ease,color .2s ease}
+.preview-toggle:hover{background:rgba(255,255,255,.16);color:var(--text)}
+.preview-toggle[aria-pressed="true"]{background:var(--primary);color:var(--primary-fg)}
+.preview-toggle svg{width:12px;height:12px}
+.preview-toggle .pause-icon,.preview-toggle[aria-pressed="true"] .play-icon{display:none}
+.preview-toggle[aria-pressed="true"] .pause-icon{display:block}
+.preview-progress{position:fixed;z-index:60;right:0;bottom:0;left:0;display:grid;grid-template-columns:minmax(140px,280px) minmax(220px,1fr) 32px;align-items:center;gap:18px;min-height:68px;margin:0;padding:9px 16px;border:1px solid rgba(25,221,95,.42);border-radius:0;background:#151518;box-shadow:0 -12px 34px rgba(0,0,0,.5)}
+.preview-progress[hidden]{display:none}
+.preview-progress-head{display:block;min-width:0;margin:0;color:var(--muted);font-size:11px;font-weight:750}
+.preview-progress-head span:first-child{min-width:0;overflow:hidden;color:var(--text);text-overflow:ellipsis;white-space:nowrap}
+.preview-progress-controls{display:flex;align-items:center;gap:8px}
+.progress-toggle{width:28px;height:28px;flex-basis:28px;margin:0}
+.preview-seek{display:block;width:100%;height:4px;margin:0;accent-color:var(--primary);cursor:pointer}
+.preview-time{flex:0 0 auto;color:var(--muted);font-size:10px;font-weight:750;white-space:nowrap}
+.preview-close{display:grid;width:32px;height:32px;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.06);color:var(--muted);transition:background-color .2s ease,color .2s ease}
+.preview-close:hover{background:rgba(255,255,255,.14);color:var(--text)}
+.preview-close svg{width:15px;height:15px}
+body.has-preview{padding-bottom:76px}
+.generate-row{margin-top:16px}
+.generate-row .submit{width:100%;height:48px;border-radius:999px;font-size:14px}
+.voice-selector{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:10px;padding:4px;border:1px solid var(--line);border-radius:12px;background:#1b1b1e}
+.voice-selector[hidden]{display:none}
+.voice-option{min-width:0;height:40px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:750;transition:background-color .2s ease,color .2s ease}
+.voice-option:hover{color:var(--text)}
+.voice-option.selected{background:#2a2a2d;color:var(--text)}
+.composer{position:relative}
+.composer>textarea{padding-right:62px}
+.prompt-random{position:absolute;z-index:2;top:11px;right:11px;display:grid;width:36px;height:36px;place-items:center;border:1px solid transparent;border-radius:10px;background:#2b2b2e;color:#f2f2f2;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.prompt-random:hover{border-color:rgba(255,255,255,.14);background:#343438;color:#fff}
+.prompt-random:active{background:var(--active);color:var(--primary)}
+.prompt-random svg{width:17px;height:17px}
+.toolbar-dropdown>.pop-trigger{transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.toolbar-dropdown>.pop-trigger:after{content:'v';display:inline-block;margin-left:1px;color:var(--muted);font-size:10px;transition:transform .2s ease,color .2s ease}
+.toolbar-dropdown[open]>.pop-trigger{border-color:rgba(25,221,95,.55);background:var(--active);color:#eafff0}
+.toolbar-dropdown[open]>.pop-trigger:after{transform:rotate(180deg);color:var(--primary)}
+.toolbar-dropdown>.popover-panel{display:block;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(-7px) scale(.985);transform-origin:top left;transition:opacity .18s ease,transform .2s ease,visibility 0s linear .2s}
+.toolbar-dropdown[open]>.popover-panel{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0) scale(1);transition-delay:0s}
+.tempo-panel{width:320px;padding:16px;background:#252421}
+.tempo-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.tempo-head h3{margin:0}
+.tempo-head strong{font-size:14px;color:var(--text)}
+.tempo-panel .range{display:block;margin:0}
+.tempo-scale{display:flex;justify-content:space-between;margin-top:4px;color:#77746e;font-size:10px;font-weight:700}
+.key-heading{margin:17px 0 7px;font-size:12px;font-weight:800}
+.key-selectors{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.key-select{position:relative;min-width:0}
+.key-select>summary{display:flex;align-items:center;justify-content:space-between;height:38px;border:1px solid var(--line);border-radius:7px;padding:0 11px;background:#201f1d;color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
+.key-select>summary:after{content:'v';color:#77746e;font-size:10px;transition:transform .18s ease}
+.key-select[open]>summary:after{transform:rotate(180deg)}
+.select-menu{position:absolute;z-index:20;right:0;bottom:44px;left:0;display:grid;visibility:hidden;max-height:260px;overflow-y:auto;border:1px solid #625f59;border-radius:7px;padding:5px;background:#252421;box-shadow:0 14px 30px rgba(0,0,0,.45);opacity:0;transform:translateY(5px);transition:opacity .16s ease,transform .18s ease,visibility 0s linear .18s}
+.key-select[open]>.select-menu{visibility:visible;opacity:1;transform:translateY(0);transition-delay:0s}
+.select-menu button{position:relative;border:0;border-radius:5px;padding:7px 24px 7px 8px;background:transparent;color:var(--text);text-align:left;font-size:12px;font-weight:700}
+.select-menu button:hover{background:#34312d}
+.select-menu button.selected{background:#3b3833}
+.select-menu button.selected:after{content:'\2713';position:absolute;right:8px;color:#b9b6b0}
+@media(prefers-reduced-motion:reduce){.toolbar-dropdown>.pop-trigger,.toolbar-dropdown>.pop-trigger:after,.toolbar-dropdown>.popover-panel,.key-select>summary:after,.select-menu{transition:none}}
+@media(max-width:640px){.composer-footer{padding:0 10px 10px}.toolbar-scroll{flex-wrap:wrap}.generate-row{margin-top:12px}.generate-row .submit{height:46px}.preview-progress{grid-template-columns:minmax(0,1fr) 32px;gap:7px 10px;padding:9px 10px}.preview-progress-controls{grid-column:1/-1;grid-row:2}.preview-close{grid-column:2;grid-row:1}.preview-time{font-size:9px}body.has-preview{padding-bottom:108px}}
+.menu-dropdown{transition:border-color .2s ease,background-color .2s ease}
+.menu-dropdown[open]{border-color:rgba(25,221,95,.62);background:#232326}
+.menu-dropdown summary{min-height:44px;transition:background-color .18s ease,color .18s ease}
+.menu-dropdown summary:hover{background:rgba(255,255,255,.035)}
+.menu-dropdown summary:after{content:'v';transition:transform .2s ease,color .2s ease}
+.menu-dropdown[open] summary:after{content:'v';transform:rotate(180deg);color:var(--primary)}
+.dropdown-menu{display:grid;max-height:220px;margin:0 8px 8px;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;padding:4px;background:#19191c;scrollbar-color:#66666c #252528;scrollbar-width:thin}
+.dropdown-menu::-webkit-scrollbar{width:9px}
+.dropdown-menu::-webkit-scrollbar-track{background:#252528;border-radius:8px}
+.dropdown-menu::-webkit-scrollbar-thumb{border:2px solid #252528;border-radius:8px;background:#66666c}
+.dropdown-option{position:relative;display:flex;min-height:44px;align-items:center;border-radius:7px;padding:9px 10px;color:#dedee3;font-size:12px;font-weight:750;cursor:pointer;transition:background-color .18s ease,color .18s ease}
+.dropdown-option:hover{background:#2d2d31;color:#fff}
+.dropdown-option:has(input:focus-visible){outline:2px solid var(--primary);outline-offset:-2px}
+.dropdown-option:has(input:checked){background:var(--active);color:#eafff0}
+.dropdown-option input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+@media(max-width:640px){.island[data-view="advanced"] .basic{display:block}.island[data-view="advanced"] .advanced{margin-top:12px;border-radius:12px}.dropdown-option{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.menu-dropdown,.menu-dropdown summary,.menu-dropdown summary:after,.dropdown-option{transition:none}}
+</style>
+</head>
+<body>
+<header class="appbar">
+<div class="brand">
+<b>♪</b>Music Creator</div>
+<button class="workspace">My Workspace</button>
+</header>
+<main>
+<div class="kicker">Electronic generator</div>
+<h1>Dubstep Maker</h1>
+<p class="subtitle">Shape bass, drop and half-time energy into a finished dubstep track.</p>
+<form class="island" id="form" data-view="basic">
+<input id="generationPrompt" name="generationPrompt" type="hidden">
+<div class="mobile-tabs">
+<button class="active" data-tab="basic" type="button">Basic</button>
+<button data-tab="advanced" type="button">Advanced<span class="dot">
+</span>
+</button>
+</div>
+<section class="basic">
+<div class="composer">
+<textarea id="styleInput" maxlength="1000" placeholder="Describe your dubstep idea or requirements..."></textarea>
+<button class="prompt-random" id="randomPrompt" type="button" aria-label="Generate a random prompt" title="Random prompt">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="18" height="18" x="3" y="3" rx="2"/>
+<path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/>
+</svg>
+</button>
+<div class="composer-footer">
+<span class="counter" id="counter">0/1000</span>
+<button class="pill instrumental-toggle active" id="instrumental" type="button" aria-pressed="true">
+<span class="toggle-check" aria-hidden="true">
+<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="m3.5 8.2 2.7 2.7 6.3-6.3"/>
+</svg>
+</span>
+<span>Instrumental Only</span>
+</button>
+</div>
+</div>
+<div class="lyrics" id="lyrics">
+<textarea id="lyricsInput" placeholder="Enter your lyrics here..."></textarea>
+</div>
+<div class="voice-selector" id="voiceOptions" role="group" aria-label="Voice gender" hidden>
+<button class="voice-option selected" data-voice="any voice" type="button" aria-pressed="true">Any voice</button>
+<button class="voice-option" data-voice="female voice" type="button" aria-pressed="false">Female</button>
+<button class="voice-option" data-voice="male voice" type="button" aria-pressed="false">Male</button>
+</div>
+<div class="toolbar">
+<div class="toolbar-scroll">
+<button class="pill desktop-advanced" id="advancedButton" type="button" aria-label="Advanced controls" title="Advanced controls">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+<path d="M4 6h16M4 12h16M4 18h16"/>
+<circle cx="9" cy="6" r="2" fill="currentColor" stroke="none"/>
+<circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/>
+<circle cx="11" cy="18" r="2" fill="currentColor" stroke="none"/>
+</svg>
+</button>
+<details class="toolbar-dropdown" id="tempoPopover" name="generator-toolbar">
+<summary class="pop-trigger">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+<path d="M20.7 15a9 9 0 1 0-17.4 0"/>
+<path d="m12 12 4-4"/>
+</svg>
+<span id="tempoLabel">140 BPM &middot; F minor</span>
+</summary>
+<div class="popover-panel tempo-panel">
+<div class="tempo-head">
+<h3>Tempo (BPM)</h3>
+<strong id="bpmValue">140</strong>
+</div>
+<input class="range" id="bpm" type="range" min="135" max="160" value="140">
+<div class="tempo-scale">
+<span>Slow</span>
+<span>Normal</span>
+<span>Fast</span>
+</div>
+<div class="key-heading">Key</div>
+<div class="key-selectors">
+<details class="key-select" id="noteSelect" name="key-pickers">
+<summary><span id="noteLabel">F</span></summary>
+<div class="select-menu" id="noteOptions">
+<button data-note="C" type="button">C</button>
+<button data-note="C#" type="button">C#</button>
+<button data-note="D" type="button">D</button>
+<button data-note="D#" type="button">D#</button>
+<button data-note="E" type="button">E</button>
+<button class="selected" data-note="F" type="button">F</button>
+<button data-note="F#" type="button">F#</button>
+<button data-note="G" type="button">G</button>
+<button data-note="G#" type="button">G#</button>
+<button data-note="A" type="button">A</button>
+<button data-note="A#" type="button">A#</button>
+<button data-note="B" type="button">B</button>
+</div>
+</details>
+<details class="key-select" id="modeSelect" name="key-pickers">
+<summary><span id="modeLabel">Minor</span></summary>
+<div class="select-menu" id="modeOptions">
+<button class="selected" data-mode="Minor" type="button">Minor</button>
+<button data-mode="Major" type="button">Major</button>
+<button data-mode="Dorian" type="button">Dorian</button>
+<button data-mode="Lydian" type="button">Lydian</button>
+</div>
+</details>
+</div>
+</div>
+</details>
+<details class="toolbar-dropdown" id="stylePopover" name="generator-toolbar">
+<summary class="pop-trigger"><span id="styleLabel">Brostep</span></summary>
+<div class="popover-panel">
+<h3>Dubstep sub-style</h3>
+<div class="option-grid" id="substyleOptions">
+<button class="option" data-style="dubstep, heavy half-time bass music" type="button">Dubstep</button>
+<button class="option" data-style="UK dubstep, deep dark sub bass" type="button">UK Dubstep</button>
+<button class="option selected" data-style="brostep, aggressive mid-range bass" type="button">Brostep</button>
+<button class="option" data-style="deathstep, sinister machine-gun bass" type="button">Deathstep</button>
+<button class="option" data-style="chillstep, atmospheric melodic bass" type="button">Chillstep</button>
+<button class="option" data-style="metalstep, heavy guitar riffs and dubstep bass" type="button">Metalstep</button>
+<button class="option" data-style="riddim dubstep, repetitive bass stabs" type="button">Riddim Dubstep</button>
+<button class="option" data-style="melodic dubstep, euphoric supersaw chords" type="button">Melodic Dubstep</button>
+<button class="option" data-style="drumstep, fast breakbeats and half-time bass" type="button">Drumstep</button>
+<button class="option" data-style="tearout dubstep, blown-out distorted bass" type="button">Tearout Dubstep</button>
+</div>
+</div>
+</details>
+<details class="toolbar-dropdown" id="bassPopover" name="generator-toolbar">
+<summary class="pop-trigger"><span id="bassLabel">Growl Bass</span></summary>
+<div class="popover-panel">
+<h3>Signature Bass</h3>
+<div class="option-grid" id="bassOptions">
+<button class="option" data-bass="heavy wobble bass" type="button" aria-pressed="false">Heavy Wobble Bass</button>
+<button class="option selected" data-bass="growl bass" type="button" aria-pressed="true">Growl Bass</button>
+<button class="option" data-bass="laser synths" type="button" aria-pressed="false">Laser Synths</button>
+<button class="option" data-bass="metallic snare" type="button" aria-pressed="false">Metallic Snare</button>
+<button class="option" data-bass="aggressive sub-bass" type="button" aria-pressed="false">Aggressive Sub-Bass</button>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="presets">
+<div class="preset-label">
+<span>Get inspired</span>
+<span>4 styles</span>
+</div>
+<div class="preset-list">
+<div class="preset-shell" data-preview-shell="brostep">
+<button class="preset" data-preset="brostep" type="button" aria-pressed="false">Wobble Impact</button>
+<button class="preview-toggle" data-preview="brostep" data-preview-title="Wobble Impact" type="button" aria-label="Play Wobble Impact preview" aria-pressed="false">
+<svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="m7 4 13 8-13 8z"/></svg>
+<svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+</button>
+</div>
+<div class="preset-shell" data-preview-shell="melodic">
+<button class="preset" data-preset="melodic" type="button" aria-pressed="false">Euphoric Supersaws</button>
+<button class="preview-toggle" data-preview="melodic" data-preview-title="Euphoric Supersaws" type="button" aria-label="Play Euphoric Supersaws preview" aria-pressed="false">
+<svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="m7 4 13 8-13 8z"/></svg>
+<svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+</button>
+</div>
+<div class="preset-shell" data-preview-shell="riddim">
+<button class="preset" data-preset="riddim" type="button" aria-pressed="false">Riddim Pressure</button>
+<button class="preview-toggle" data-preview="riddim" data-preview-title="Riddim Pressure" type="button" aria-label="Play Riddim Pressure preview" aria-pressed="false">
+<svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="m7 4 13 8-13 8z"/></svg>
+<svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+</button>
+</div>
+<div class="preset-shell" data-preview-shell="tearout">
+<button class="preset" data-preset="tearout" type="button" aria-pressed="false">Tearout Chaos</button>
+<button class="preview-toggle" data-preview="tearout" data-preview-title="Tearout Chaos" type="button" aria-label="Play Tearout Chaos preview" aria-pressed="false">
+<svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="m7 4 13 8-13 8z"/></svg>
+<svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+</button>
+</div>
+</div>
+<div class="preview-progress" id="previewProgress" hidden>
+<div class="preview-progress-head">
+<span id="previewTitle">Preview</span>
+</div>
+<div class="preview-progress-controls">
+<button class="preview-toggle progress-toggle" id="previewMainToggle" type="button" aria-label="Play preview" aria-pressed="false">
+<svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="m7 4 13 8-13 8z"/></svg>
+<svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+</button>
+<input class="preview-seek" id="previewSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Preview playback position">
+<span class="preview-time" id="previewTime">0:00 / 0:00</span>
+</div>
+<button class="preview-close" id="previewClose" type="button" aria-label="Close preview player">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+</button>
+</div>
+<audio id="showcaseAudio" preload="metadata"></audio>
+</div>
+</section>
+<section class="advanced" id="advanced">
+<div class="field">
+<div class="field-head">Drop intensity</div>
+<input class="range" id="drop" type="range" min="0" max="4" value="0">
+</div>
+<div class="field">
+<div class="field-head">Filth</div>
+<input class="range" id="filth" type="range" min="0" max="3" value="0">
+</div>
+<details class="field wide advanced-dropdown menu-dropdown">
+<summary>Mood</summary>
+<div class="dropdown-menu" role="group" aria-label="Mood options">
+<label class="dropdown-option">
+<input type="checkbox" name="mood" value="aggressive">Aggressive</label>
+<label class="dropdown-option">
+<input type="checkbox" name="mood" value="futuristic">Futuristic</label>
+<label class="dropdown-option">
+<input type="checkbox" name="mood" value="uplifting">Uplifting</label>
+<label class="dropdown-option">
+<input type="checkbox" name="mood" value="dark">Dark</label>
+<label class="dropdown-option">
+<input type="checkbox" name="mood" value="chaotic">Chaotic</label>
+<label class="dropdown-option">
+<input type="checkbox" name="mood" value="energetic">Energetic</label>
+</div>
+</details>
+<details class="field wide advanced-dropdown menu-dropdown" id="vocalField" hidden>
+<summary>Vocal Pre-Drop</summary>
+<div class="dropdown-menu" role="group" aria-label="Vocal Pre-Drop options">
+<label class="dropdown-option">
+<input type="checkbox" name="vocal" value="cybernetic cyborg voice">Cybernetic Cyborg Voice</label>
+<label class="dropdown-option">
+<input type="checkbox" name="vocal" value="hype MC shouts">Hype MC Shouts</label>
+<label class="dropdown-option">
+<input type="checkbox" name="vocal" value="reggae ragga vocals">Reggae Ragga Vocals</label>
+</div>
+</details>
+<div class="field wide">
+<div class="field-head">Exclude styles</div>
+<input class="exclude" id="exclude" placeholder="For example house, trance or country">
+</div>
+</section>
+<div class="generate-row">
+<button class="submit" id="generate" type="button">Generate music</button>
+</div>
+</form>
+<p class="status" id="status" aria-live="polite"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const form=$('form'),styleInput=$('styleInput'),advanced=$('advanced'),instrumental=$('instrumental');
+const lyrics=$('lyrics'),lyricsInput=$('lyricsInput'),voiceOptions=$('voiceOptions'),vocalField=$('vocalField');
+const bpm=$('bpm'),drop=$('drop'),filth=$('filth');
+let note='F',mode='Minor',key='F minor',substyle='brostep, aggressive mid-range bass',bass=['growl bass'],voice='any voice',on=true;
+let activePreset='',autoPrompt=false,customPrompt='',lastRandomIndex=-1;
+const dropLabels=['','restrained controlled drop','hard-hitting heavy drop','filthy aggressive drop','chaotic wall-of-bass tearout drop'];
+const filthLabels=['','clean polished bass, tight mixdown','gritty distorted bass','heavily distorted crunchy bass, maximum filth'];
+const presetConfigs={
+brostep:{bpm:140,note:'F',mode:'Minor',style:'Brostep',bass:['heavy wobble bass','growl bass'],drop:3,filth:2,mood:['aggressive','dark']},
+melodic:{bpm:140,note:'A',mode:'Minor',style:'Melodic Dubstep',bass:['laser synths','growl bass'],drop:2,filth:1,mood:['uplifting','energetic']},
+riddim:{bpm:145,note:'G',mode:'Minor',style:'Riddim Dubstep',bass:['growl bass','aggressive sub-bass'],drop:2,filth:2,mood:['aggressive','chaotic']},
+tearout:{bpm:150,note:'F',mode:'Minor',style:'Tearout Dubstep',bass:['heavy wobble bass','metallic snare','aggressive sub-bass'],drop:4,filth:3,mood:['chaotic','dark']}
+};
+const randomPromptConfigs=[
+{bpm:138,note:'D#',mode:'Dorian',style:'UK Dubstep',bass:['growl bass','aggressive sub-bass'],drop:1,filth:1,mood:['dark','futuristic']},
+{bpm:150,note:'F',mode:'Minor',style:'Deathstep',bass:['heavy wobble bass','metallic snare','aggressive sub-bass'],drop:4,filth:3,mood:['aggressive','chaotic','dark']},
+{bpm:140,note:'A',mode:'Major',style:'Chillstep',bass:['laser synths','growl bass'],drop:1,filth:1,mood:['uplifting']},
+{bpm:155,note:'E',mode:'Minor',style:'Metalstep',bass:['growl bass','metallic snare','aggressive sub-bass'],drop:3,filth:3,mood:['aggressive','dark']},
+{bpm:160,note:'G',mode:'Minor',style:'Drumstep',bass:['laser synths','aggressive sub-bass'],drop:2,filth:2,mood:['futuristic','energetic']}
+];
+const demoProfiles={
+brostep:{bpm:140,base:55,wobble:4.8,drive:2.7,lead:0,pattern:[1,.15,.85,.1,.65,.2,1,.08]},
+melodic:{bpm:140,base:65.4,wobble:2.2,drive:1.35,lead:.11,pattern:[1,.65,.8,.5,1,.65,.75,.45]},
+riddim:{bpm:145,base:49,wobble:7.2,drive:2.3,lead:0,pattern:[1,.05,.9,.05,.2,.85,.1,.95]},
+tearout:{bpm:150,base:43.7,wobble:10.5,drive:4.2,lead:.025,pattern:[1,.8,.15,1,.1,.9,.35,1]}
+};
+const demoUrls={};
+
+function createDemoUrl(id){
+if(demoUrls[id])return demoUrls[id];
+const profile=demoProfiles[id],sampleRate=16000,duration=12,sampleCount=sampleRate*duration;
+const wav=new ArrayBuffer(44+sampleCount*2),view=new DataView(wav);
+const write=(offset,text)=>[...text].forEach((char,index)=>view.setUint8(offset+index,char.charCodeAt(0)));
+write(0,'RIFF');view.setUint32(4,36+sampleCount*2,true);write(8,'WAVE');write(12,'fmt ');
+view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,sampleRate,true);
+view.setUint32(28,sampleRate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);write(36,'data');view.setUint32(40,sampleCount*2,true);
+let seed=2166136261;
+for(let index=0;index<sampleCount;index+=1){
+const time=index/sampleRate,beat=time*profile.bpm/60,step=Math.floor(beat*2)%profile.pattern.length;
+const wobble=.28+.72*(.5+.5*Math.sin(2*Math.PI*profile.wobble*time));
+const gate=profile.pattern[step];
+const bassPhase=2*Math.PI*profile.base*time+1.7*Math.sin(2*Math.PI*profile.wobble*time);
+const rawBass=Math.sin(bassPhase)+.32*Math.sin(bassPhase*2.01)+.16*Math.sin(bassPhase*3.02);
+const bassTone=Math.tanh(rawBass*profile.drive)*.31*wobble*gate;
+const kickPhase=beat%4;
+const kick=kickPhase<.42?Math.sin(2*Math.PI*(78-42*kickPhase)*time)*Math.exp(-kickPhase*10)*.55:0;
+const snarePhase=(beat+2)%4;
+seed=(seed*1664525+1013904223)>>>0;
+const noise=seed/2147483648-1;
+const snare=snarePhase<.34?noise*Math.exp(-snarePhase*13)*.26:0;
+const hatPhase=(beat*2)%1;
+const hat=hatPhase<.1?noise*Math.exp(-hatPhase*42)*.055:0;
+const leadGate=(Math.floor(beat)%4<3)?1:.35;
+const lead=profile.lead*leadGate*(Math.sin(2*Math.PI*profile.base*4*time)+.45*Math.sin(2*Math.PI*profile.base*5*time));
+const fade=Math.min(1,time/.08,(duration-time)/.18);
+const sample=Math.max(-1,Math.min(1,(bassTone+kick+snare+hat+lead)*fade*.82));
+view.setInt16(44+index*2,sample*32767,true);
+}
+demoUrls[id]=URL.createObjectURL(new Blob([wav],{type:'audio/wav'}));
+return demoUrls[id];
+}
+
+function formatTime(seconds){
+if(!Number.isFinite(seconds))return'0:00';
+const whole=Math.max(0,Math.floor(seconds));
+return`${Math.floor(whole/60)}:${String(whole%60).padStart(2,'0')}`;
+}
+
+function checked(name){
+return[...form.querySelectorAll(`[name="${name}"]:checked`)].map(input=>input.value);
+}
+
+function compile(){
+return[
+customPrompt,'dubstep',`${bpm.value} BPM`,`key of ${key}`,substyle,...bass,
+dropLabels[drop.value].replace(/\.$/,'').replace(/^Off.*$/,''),...checked('mood'),
+filthLabels[filth.value].replace(/\.$/,'').replace(/^Off.*$/,''),'half-time drums',
+...(on?['instrumental']:['vocal-ready',voice,lyricsInput.value.trim()]),...checked('vocal')
+].filter(Boolean).join(', ');
+}
+
+function render(){
+const prompt=compile();
+if(autoPrompt)styleInput.value=prompt;
+$('counter').textContent=`${styleInput.value.length}/1000`;
+$('generationPrompt').value=prompt;
+$('tempoLabel').textContent=`${bpm.value} BPM \u00b7 ${key}`;
+$('bpmValue').textContent=bpm.value;
+}
+
+function setInstrumental(value){
+on=value;
+instrumental.classList.toggle('active',on);
+instrumental.setAttribute('aria-pressed',String(on));
+lyrics.classList.toggle('visible',!on);
+voiceOptions.hidden=on;
+vocalField.hidden=on;
+}
+
+function setCheckedValues(name,values){
+form.querySelectorAll(`[name="${name}"]`).forEach(input=>{
+input.checked=values.includes(input.value);
+});
+}
+
+function resetAdvanced(){
+drop.value='0';
+filth.value='0';
+setCheckedValues('mood',[]);
+setCheckedValues('vocal',[]);
+$('exclude').value='';
+advanced.querySelectorAll('.advanced-dropdown').forEach(details=>details.open=false);
+}
+
+function updatePresetButtons(){
+document.querySelectorAll('[data-preset]').forEach(button=>{
+const selected=button.dataset.preset===activePreset;
+button.classList.toggle('selected',selected);
+button.setAttribute('aria-pressed',String(selected));
+});
+}
+
+function applyConfig(config){
+autoPrompt=true;
+customPrompt='';
+bpm.value=String(config.bpm);
+note=config.note;
+mode=config.mode;
+key=`${note} ${mode.toLowerCase()}`;
+$('noteLabel').textContent=note;
+$('modeLabel').textContent=mode;
+$('noteOptions').querySelectorAll('[data-note]').forEach(button=>button.classList.toggle('selected',button.dataset.note===note));
+$('modeOptions').querySelectorAll('[data-mode]').forEach(button=>button.classList.toggle('selected',button.dataset.mode===mode));
+const styleButton=[...$('substyleOptions').querySelectorAll('[data-style]')].find(button=>button.textContent.trim()===config.style);
+substyle=styleButton.dataset.style;
+$('styleLabel').textContent=styleButton.textContent.trim();
+$('substyleOptions').querySelectorAll('[data-style]').forEach(button=>button.classList.toggle('selected',button===styleButton));
+$('bassOptions').querySelectorAll('[data-bass]').forEach(button=>setSelected(button,config.bass.includes(button.dataset.bass)));
+syncBass(false);
+drop.value=String(config.drop);
+filth.value=String(config.filth);
+setCheckedValues('mood',config.mood);
+setCheckedValues('vocal',[]);
+setInstrumental(true);
+render();
+}
+
+function applyPreset(id){
+activePreset=id;
+updatePresetButtons();
+applyConfig(presetConfigs[id]);
+}
+
+const showcaseAudio=$('showcaseAudio'),previewProgress=$('previewProgress'),previewSeek=$('previewSeek'),previewMainToggle=$('previewMainToggle');
+let activePreview='';
+
+function updatePreviewUi(){
+const playing=activePreview!==''&&!showcaseAudio.paused;
+document.querySelectorAll('[data-preview]').forEach(button=>{
+const current=button.dataset.preview===activePreview;
+button.setAttribute('aria-pressed',String(current&&playing));
+button.setAttribute('aria-label',`${current&&playing?'Pause':'Play'} ${button.dataset.previewTitle} preview`);
+button.closest('.preset-shell').classList.toggle('playing',current&&playing);
+});
+previewMainToggle.setAttribute('aria-pressed',String(playing));
+previewMainToggle.setAttribute('aria-label',playing?'Pause preview':'Play preview');
+previewProgress.hidden=activePreview==='';
+document.body.classList.toggle('has-preview',activePreview!=='');
+if(activePreview){
+const button=document.querySelector(`[data-preview="${activePreview}"]`);
+$('previewTitle').textContent=button.dataset.previewTitle;
+const duration=Number.isFinite(showcaseAudio.duration)?showcaseAudio.duration:12;
+previewSeek.max=String(duration);
+previewSeek.value=String(Math.min(showcaseAudio.currentTime||0,duration));
+$('previewTime').textContent=`${formatTime(showcaseAudio.currentTime)} / ${formatTime(duration)}`;
+}
+}
+
+async function togglePreview(id){
+if(activePreview===id){
+if(showcaseAudio.paused)await showcaseAudio.play();
+else showcaseAudio.pause();
+return;
+}
+activePreview=id;
+showcaseAudio.src=createDemoUrl(id);
+showcaseAudio.currentTime=0;
+showcaseAudio.load();
+updatePreviewUi();
+try{
+await showcaseAudio.play();
+}catch{
+$('status').textContent='Preview playback is unavailable in this browser.';
+}
+}
+
+function closePreview(){
+activePreview='';
+showcaseAudio.pause();
+showcaseAudio.removeAttribute('src');
+showcaseAudio.load();
+previewSeek.value='0';
+updatePreviewUi();
+}
+
+document.querySelectorAll('[data-preview]').forEach(button=>button.addEventListener('click',()=>togglePreview(button.dataset.preview)));
+previewMainToggle.addEventListener('click',()=>{
+if(activePreview)togglePreview(activePreview);
+});
+$('previewClose').addEventListener('click',closePreview);
+showcaseAudio.addEventListener('play',updatePreviewUi);
+showcaseAudio.addEventListener('pause',updatePreviewUi);
+showcaseAudio.addEventListener('loadedmetadata',updatePreviewUi);
+showcaseAudio.addEventListener('timeupdate',updatePreviewUi);
+showcaseAudio.addEventListener('ended',()=>{
+showcaseAudio.currentTime=0;
+updatePreviewUi();
+});
+previewSeek.addEventListener('input',()=>{
+showcaseAudio.currentTime=Number(previewSeek.value);
+updatePreviewUi();
+});
+window.addEventListener('beforeunload',()=>Object.values(demoUrls).forEach(url=>URL.revokeObjectURL(url)));
+
+const toolbarDropdowns=[...document.querySelectorAll('.toolbar-dropdown')];
+toolbarDropdowns.forEach(dropdown=>dropdown.addEventListener('toggle',()=>{
+if(!dropdown.open){
+dropdown.querySelectorAll('.key-select[open]').forEach(select=>select.open=false);
+return;
+}
+toolbarDropdowns.forEach(other=>{
+if(other!==dropdown)other.open=false;
+});
+}));
+document.addEventListener('click',event=>{
+if(event.target.closest('.toolbar-dropdown'))return;
+toolbarDropdowns.forEach(dropdown=>dropdown.open=false);
+});
+const keySelects=[...document.querySelectorAll('.key-select')];
+keySelects.forEach(select=>select.addEventListener('toggle',()=>{
+if(!select.open)return;
+keySelects.forEach(other=>{
+if(other!==select)other.open=false;
+});
+}));
+
+instrumental.addEventListener('click',()=>{
+setInstrumental(!on);
+render();
+});
+
+bpm.addEventListener('input',render);
+$('noteOptions').addEventListener('click',event=>{
+const button=event.target.closest('[data-note]');
+if(!button)return;
+note=button.dataset.note;
+key=`${note} ${mode.toLowerCase()}`;
+$('noteLabel').textContent=note;
+$('noteOptions').querySelectorAll('button').forEach(item=>item.classList.toggle('selected',item===button));
+$('noteSelect').open=false;
+render();
+});
+$('modeOptions').addEventListener('click',event=>{
+const button=event.target.closest('[data-mode]');
+if(!button)return;
+mode=button.dataset.mode;
+key=`${note} ${mode.toLowerCase()}`;
+$('modeLabel').textContent=mode;
+$('modeOptions').querySelectorAll('button').forEach(item=>item.classList.toggle('selected',item===button));
+$('modeSelect').open=false;
+render();
+});
+$('substyleOptions').addEventListener('click',event=>{
+const button=event.target.closest('[data-style]');
+if(!button)return;
+substyle=button.dataset.style;
+$('styleLabel').textContent=button.textContent;
+$('substyleOptions').querySelectorAll('button').forEach(item=>item.classList.toggle('selected',item===button));
+render();
+});
+
+function setSelected(button,selected){
+button.classList.toggle('selected',selected);
+button.setAttribute('aria-pressed',String(selected));
+}
+
+function syncBass(shouldRender=true){
+const selected=[...$('bassOptions').querySelectorAll('[data-bass].selected')];
+bass=selected.map(item=>item.dataset.bass);
+const labels=selected.map(item=>item.textContent.trim());
+$('bassLabel').textContent=labels.length===0?'Signature Bass':labels.length===1?labels[0]:`${labels[0]} +${labels.length-1}`;
+if(shouldRender)render();
+}
+
+$('bassOptions').addEventListener('click',event=>{
+const button=event.target.closest('[data-bass]');
+if(!button)return;
+setSelected(button,!button.classList.contains('selected'));
+syncBass();
+});
+[drop,filth].forEach(input=>input.addEventListener('input',render));
+form.addEventListener('change',render);
+styleInput.addEventListener('input',()=>{
+autoPrompt=false;
+activePreset='';
+customPrompt=styleInput.value.trim();
+updatePresetButtons();
+$('counter').textContent=`${styleInput.value.length}/1000`;
+$('generationPrompt').value=compile();
+});
+lyricsInput.addEventListener('input',render);
+$('voiceOptions').addEventListener('click',event=>{
+const button=event.target.closest('[data-voice]');
+if(!button)return;
+voice=button.dataset.voice;
+$('voiceOptions').querySelectorAll('[data-voice]').forEach(item=>{
+const selected=item===button;
+item.classList.toggle('selected',selected);
+item.setAttribute('aria-pressed',String(selected));
+});
+render();
+});
+$('advancedButton').addEventListener('click',()=>advanced.classList.toggle('desktop-open'));
+document.querySelectorAll('[data-tab]').forEach(tab=>tab.addEventListener('click',()=>{
+form.dataset.view=tab.dataset.tab;
+document.querySelectorAll('[data-tab]').forEach(item=>item.classList.toggle('active',item===tab));
+}));
+document.querySelectorAll('[data-preset]').forEach(button=>button.addEventListener('click',()=>{
+if(activePreset===button.dataset.preset){
+activePreset='';
+autoPrompt=false;
+customPrompt='';
+styleInput.value='';
+resetAdvanced();
+closePreview();
+updatePresetButtons();
+render();
+return;
+}
+applyPreset(button.dataset.preset);
+}));
+$('randomPrompt').addEventListener('click',()=>{
+const candidates=randomPromptConfigs.map((_,index)=>index).filter(index=>index!==lastRandomIndex);
+lastRandomIndex=candidates[Math.floor(Math.random()*candidates.length)];
+activePreset='';
+updatePresetButtons();
+applyConfig(randomPromptConfigs[lastRandomIndex]);
+});
+$('generate').addEventListener('click',()=>{
+$('generationPrompt').value=compile();
+$('status').textContent='Generation request prepared.';
+});
+render();
+</script>
+</body>
+</html>
